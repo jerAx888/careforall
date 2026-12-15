@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+  --color-mint-50: #f1fbf7;
+  --color-mint-100: #e1f6ee;
+  --color-mint-200: #c5ecdd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-mint-50 text-slate-800 antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  :focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-slate-900;
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-quiet {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-teal-700 text-white hover:bg-teal-800;
+  }
+  .btn-secondary {
+    @apply border-2 border-teal-700 bg-white text-teal-800 hover:bg-teal-50;
+  }
+  .btn-quiet {
+    @apply text-teal-800 underline underline-offset-4 hover:bg-teal-50;
+  }
+  .card {
+    @apply rounded-2xl border border-mint-200 bg-white p-5 shadow-sm sm:p-7;
+  }
+  .option {
+    @apply flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border-2 border-slate-200 bg-white p-4 text-left transition-colors hover:border-teal-500 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-teal-300;
+  }
+  .option input {
+    @apply mt-1 h-5 w-5 shrink-0 accent-teal-700;
+  }
+  .field {
+    @apply mt-2 block w-full rounded-xl border-2 border-slate-300 bg-white p-3 text-base text-slate-900 placeholder:text-slate-500 focus:border-teal-700;
+  }
+  .link,
+  .prose-page a {
+    @apply font-medium text-teal-800 underline underline-offset-4 hover:text-teal-950;
+  }
+  .prose-page h2 {
+    @apply mt-10 mb-3 text-2xl font-bold;
+  }
+  .prose-page h3 {
+    @apply mt-6 mb-2 text-xl font-semibold;
+  }
+  .prose-page p {
+    @apply mb-4;
+  }
+  .prose-page ul {
+    @apply mb-4 list-disc space-y-2 pl-6;
+  }
+  .prose-page ol {
+    @apply mb-4 list-decimal space-y-2 pl-6;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-in 0.25s ease-out;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+/* Headings receive focus when a new step opens so screen readers announce it.
+   They are not interactive, so no focus ring is drawn. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
