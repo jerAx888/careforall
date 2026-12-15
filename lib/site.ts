@@ -17,7 +17,7 @@ export const SITE = {
 // Change the text between the quotes. Leave the quotes empty ("") to hide one.
 // ---------------------------------------------------------------------------
 export const X_URL = "https://x.com/Cevastiian";
-export const CONTRACT_ADDRESS = "-----";
+export const CONTRACT_ADDRESS = "HzS8Q8BGjrCAhzA8R3kScViceU8e7TSoz6ixWYFypump";
 
 export const NAV = [
   { href: "/checkup", label: "Symptom checker" },
