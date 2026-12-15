@@ -11,13 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageShell title="Contact">
-      <div className="rounded-2xl border-2 border-red-700 bg-red-50 p-5 text-red-950">
-        <p className="font-semibold">
-          Please do not use this page for medical questions or emergencies. Messages are not read by
-          medical staff and may not be seen quickly. In an emergency, contact your local emergency
-          service.
-        </p>
-      </div>
+   
 
       <h2>Feedback and questions about the site</h2>
       {SITE.contactEmail ? (
