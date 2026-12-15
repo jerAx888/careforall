@@ -12,6 +12,13 @@ export const SITE = {
   aiProviderName: process.env.NEXT_PUBLIC_AI_PROVIDER_NAME || "",
 };
 
+// ---------------------------------------------------------------------------
+// EDIT HERE: your X link and the address shown next to the logo.
+// Change the text between the quotes. Leave the quotes empty ("") to hide one.
+// ---------------------------------------------------------------------------
+export const X_URL = "https://x.com/Cevastiian";
+export const CONTRACT_ADDRESS = "4NoLBZvvK29n2Jv9d911SuHXUFvQPGZKkhcwkNZYBLNK";
+
 export const NAV = [
   { href: "/checkup", label: "Symptom checker" },
   { href: "/library", label: "Health library" },
