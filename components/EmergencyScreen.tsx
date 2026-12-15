@@ -10,6 +10,11 @@ export default function EmergencyScreen({
   crisis: boolean;
   onBack?: () => void;
 }) {
+  // The crisis wording is used only when self-harm is the sole concern.
+  // With other emergency signs present, the general emergency steps come first.
+  const mixed = crisis && reasons.length > 1;
+  if (mixed) crisis = false;
+
   return (
     <section
       role="alert"
@@ -57,6 +62,16 @@ export default function EmergencyScreen({
             <li>If you cannot call, ask someone near you to call or to take you.</li>
             <li>Do not drive yourself if you feel faint, confused, or have chest pain.</li>
           </ol>
+          {mixed ? (
+            <p>
+              If you are having thoughts of harming yourself, you deserve support too. You can find
+              a free crisis line for your country at{" "}
+              <a className="font-bold underline" href="https://findahelpline.com" rel="noopener noreferrer">
+                findahelpline.com
+              </a>
+              .
+            </p>
+          ) : null}
           <p>
             Emergency numbers are different in each country. If you do not know yours, ask someone
             nearby or go straight to the nearest hospital or clinic.
