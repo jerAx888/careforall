@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { FOOTER_LINKS, SITE } from "@/lib/site";
+import { FOOTER_LINKS, SITE, X_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -24,6 +24,13 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            {X_URL ? (
+              <li>
+                <a href={X_URL} target="_blank" rel="noopener noreferrer" className="link inline-block py-1">
+                  X
+                </a>
+              </li>
+            ) : null}
           </ul>
         </nav>
       </div>
