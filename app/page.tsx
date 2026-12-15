@@ -117,18 +117,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-page" aria-labelledby="emergency-note">
-        <div className="rounded-2xl border-2 border-red-700 bg-red-50 p-5 text-red-950">
-          <h2 id="emergency-note" className="text-lg font-bold text-red-900">
-            CareForAll is not an emergency service
-          </h2>
-          <p className="mt-1">
-            For severe chest pain, serious trouble breathing, signs of a stroke, severe bleeding,
-            unconsciousness, a seizure, or thoughts of harming yourself, contact your local emergency
-            service or go to the nearest emergency department now. Do not wait for a website.
-          </p>
-        </div>
-      </section>
+     
 
       <section className="container-page py-14" aria-labelledby="how">
         <h2 id="how" className="text-3xl font-bold">
