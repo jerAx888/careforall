@@ -9,6 +9,7 @@ import {
   CONDITIONS,
   NONE,
   PREGNANCY,
+  QUESTIONS,
   RED_FLAGS,
   SEXES,
   SYMPTOMS,
@@ -51,6 +52,18 @@ function toAssessment(draft: Draft): Assessment {
   return { ...draft, ageRange: draft.ageRange || "18-39" };
 }
 
+/** Remove every selection that counts as an emergency sign, so the person can start that part again. */
+function withoutEmergencySelections(draft: Draft): Draft {
+  const answers: Record<string, string[]> = {};
+  for (const [questionId, chosen] of Object.entries(draft.answers)) {
+    const question = QUESTIONS.find((q) => q.id === questionId);
+    answers[questionId] = chosen.filter(
+      (id) => question?.options.find((o) => o.id === id)?.flag !== "emergency"
+    );
+  }
+  return { ...draft, redFlags: [], answers };
+}
+
 function toggle(list: string[], id: string): string[] {
   return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 }
@@ -73,7 +86,8 @@ export default function CheckupWizard() {
       if (raw) {
         const saved = JSON.parse(raw);
         if (saved && typeof saved === "object" && saved.draft) {
-          setDraft({ ...EMPTY, ...saved.draft });
+          // Emergency selections are never carried over from an earlier visit to this page.
+          setDraft(withoutEmergencySelections({ ...EMPTY, ...saved.draft }));
           if (STEPS.some((s) => s.id === saved.step)) setStep(saved.step);
           if (Number.isInteger(saved.qIndex) && saved.qIndex >= 0) setQIndex(saved.qIndex);
         }
@@ -232,7 +246,10 @@ export default function CheckupWizard() {
       <EmergencyScreen
         reasons={emergency.reasons}
         crisis={emergency.crisis}
-        onBack={() => setEmergency(null)}
+        onBack={() => {
+          setDraft((d) => withoutEmergencySelections(d));
+          setEmergency(null);
+        }}
       />
     );
   }
