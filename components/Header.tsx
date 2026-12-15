@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
-import { CONTRACT_ADDRESS, NAV } from "@/lib/site";
+import { CONTRACT_ADDRESS, NAV, X_URL } from "@/lib/site";
 
 export default function Header() {
   return (
@@ -14,6 +14,20 @@ export default function Header() {
             <Logo />
           </Link>
           {CONTRACT_ADDRESS ? <CopyAddress address={CONTRACT_ADDRESS} /> : null}
+          {X_URL ? (
+            <a
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow on X"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-slate-900 px-3 py-1 text-sm font-semibold text-white hover:bg-slate-700"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              Follow
+            </a>
+          ) : null}
         </div>
         <nav aria-label="Main">
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-base">
